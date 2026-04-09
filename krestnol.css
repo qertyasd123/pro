@@ -1,0 +1,11 @@
+button{
+    width: 400px;
+    height: 400px;
+    font-size: 200px; 
+    padding-left: 0px;
+    background-color: antiquewhite;
+}
+body{
+    padding: 50px;
+}
+.btn { width: 100px; height: 100px; font-size: 2em; cursor: pointer;  }

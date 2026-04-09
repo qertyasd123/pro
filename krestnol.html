@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="./krestnol.css">
+    <head></head>
+    <body>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <hr>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <hr>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <button class="btn">_</button>
+        <hr>
+        <button id="btns" style="font-size: 50px; height: 100px;">СБРОС</button>
+    </body>
+</html>
+<script>
+    let buttons=document.getElementsByClassName("btn")
+    let btnsbros=document.getElementById("btns")
+    let xo="X"
+    let btnn=0
+    btnsbros.addEventListener("click",btns_click)
+    for (let btn of buttons){
+        btn.addEventListener("click",btn_click)
+    } 
+    function btn_click(e){
+        if (e.target.innerHTML!="_"){
+            return
+        }
+        btnn=btnn+1
+        e.target.innerHTML=xo
+        if (xo=="X"){
+            xo="O"
+        }
+        else{
+            xo="X"
+        }
+        if ((buttons[0].innerHTML==buttons[1].innerHTML && buttons[1].innerHTML==buttons[2].innerHTML && buttons[2].innerHTML!="_")||(buttons[3].innerHTML==buttons[4].innerHTML && buttons[4].innerHTML==buttons[5].innerHTML && buttons[5].innerHTML!="_")||(buttons[6].innerHTML==buttons[7].innerHTML && buttons[7].innerHTML==buttons[8].innerHTML && buttons[8].innerHTML!="_")||(buttons[0].innerHTML==buttons[3].innerHTML && buttons[3].innerHTML==buttons[6].innerHTML && buttons[6].innerHTML!="_")||(buttons[1].innerHTML==buttons[4].innerHTML && buttons[4].innerHTML==buttons[7].innerHTML && buttons[7].innerHTML!="_")||(buttons[2].innerHTML==buttons[5].innerHTML && buttons[5].innerHTML==buttons[8].innerHTML && buttons[8].innerHTML!="_")||(buttons[0].innerHTML==buttons[4].innerHTML && buttons[4].innerHTML==buttons[8].innerHTML && buttons[8].innerHTML!="_")||(buttons[2].innerHTML==buttons[4].innerHTML && buttons[4].innerHTML==buttons[6].innerHTML && buttons[6].innerHTML!="_")){
+            alert("Победил "+ e.target.innerHTML)
+            btns_click();
+        }
+        if (btnn==9){
+            btns_click();
+            alert("Ничья")
+        }
+    }
+    function btns_click(){
+        btnn=0
+       for (let btn of buttons){
+            btn.innerHTML="_"
+       }
+    }
+</script>

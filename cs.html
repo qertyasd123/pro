@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <canvas id="Canvas"
+        height="980" width="1400">
+        </canvas>
+    </body>
+</html>
+<script>
+    const canvas=document.getElementById("Canvas");
+    const ctx= canvas.getContext('2d');
+    ctx.fillStyle='Blue'
+    ctx.fillRect(50,50,100,100);
+    //ctx.arc(300,300,40,0,Math.PI*2)
+    ctx.fill()
+    let x=0
+    let y=0
+    let px=0
+    let py=0
+    function anim(){
+        ctx.clearRect(0,0,5000,5000)
+        ctx.fillStyle='purple';
+        ctx.fillRect(x,y,100,100);    
+       
+        ctx.fillStyle='purple';
+        px=px+(x-px)*0.01
+        py=py+(y-py)*0.01 
+
+        //ctx.arc(px,py,40,0,Math.PI*2)
+        ctx.fillRect(px,py,100,100);    
+        ctx.fill()
+       
+        requestAnimationFrame(anim);
+    }
+
+    anim()
+    window.addEventListener('keydown',(e)=>{
+        if (e.key=='w') y=y-10
+        if (e.key=='a') x=x-10
+        if (e.key=='s') y=y+10
+        if (e.key=='d') x=x+10
+    })
+</script>

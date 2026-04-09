@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="./game.css">
+    <head>
+    </head>
+    <body>
+        <div id="rect"></div>
+        <div id="norect"></div>
+        <h1 style="margin-left: 700px;", id="bali">bali</h1>
+    </body>
+</html>
+<script>
+    let ball=document.getElementById("rect")
+    let balii=document.getElementById("bali")
+    let rectn=document.getElementById("norect")
+    let point=0
+    rectn.style.top=-100000000000000000000000000000+"px"
+    ball.style.top=-100000000000000000000000000000+"px"
+    setInterval(()=>{
+        const clone=ball.cloneNode()
+        document.body.appendChild(clone)
+        clone.style.top=Math.random()*1000+"px"
+        clone.style.left=Math.random()*1000+"px"
+        setInterval(()=>{
+        clone.remove()
+        },2000)
+        clone.addEventListener("click",()=>{
+            clone.remove()
+            point=point+1
+            balii.innerHTML="bali: "+ point
+        })
+        if (point<=-200000){
+        alert("qweq,l")
+        return
+    }
+    },700)
+    setInterval(()=>{
+        const clone1=rectn.cloneNode()
+        document.body.appendChild(clone1)
+        clone1.style.top=Math.random()*1000+"px"
+        clone1.style.left=Math.random()*1000+"px"
+        setInterval(()=>{
+        clone1.remove()
+        },2000)
+        clone1.addEventListener("click",()=>{
+            clone1.remove()
+            point=point-2
+            balii.innerHTML="bali: "+ point
+        })
+        if (point<=-200000){
+        alert("qweq,l")
+        return
+    }
+    },300)
+</script>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head></head>
+    <body>
+        <p>
+            <button id="btn">100p</button>
+        </p>
+        <img src="./ff.png" id="h1"></img>
+        <h1 id="click">0</h1>
+        <input type="number" id="int" style="font-size: 30px;">
+    </body>
+</html>
+<script>
+    let h1=document.getElementById("h1")
+    let click=document.getElementById("click")
+    let btn=document.getElementById("btn")
+    let plus_num=1
+    let num=1
+    let price=100
+    let input = document.getElementById("int")
+    input.onchange= function change(){
+        click.textContent= input.value
+    }   
+    btn.onclick = function btnclick(){
+        if (num>price){
+            num=num-price 
+        }
+        click.textContent = num;
+        num = num-plus_num;
+        price=price*10
+        plus_num=plus_num*10  
+    }
+    h1.onclick = function imgclick(){
+        click.textContent = num;
+        num = num+plus_num;
+    }
+
+    
+</script>
